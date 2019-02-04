@@ -1,0 +1,15 @@
+app-routing.module.ts
+
+Γραφουμε την διαδρομη που θα ακολουθησει το καθε action.
+
+Δηλ. πατωντας το orders θα μας ανακατευθύνει στο component => OrdersComponent
+
+const routes: Routes = [
+  {path: '', redirectTo: 'order',pathMatch: 'full'}, //default routing
+  {path:'orders',component:OrdersComponent},
+  {path: 'order', children:[
+    {path: '', component: OrderComponent},
+    {path: 'edit/:id',component:OrderComponent}
+  ]}
+];
+
